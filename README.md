@@ -1,56 +1,12 @@
+# Hybrid Regex–NER NPI framework — local review draft
 
-# Hybrid Regex-NER NPI Sanitization for Unstructured Network Logs
+This is a private staging bundle, not a publication-ready release. The frozen detector and trained model are copied from the supplied experiment archive. The pseudonymization class and function are extracted from benchmark_real_logs.py without changing their implementation. The smoke test is newly written and uses synthetic data. No participant records or raw evaluation logs are included. The trained model vocabulary and its redistribution rights still require review before publication. The requirements file is the original Ubuntu experiment environment snapshot; installation compatibility on Colab has not been verified.
 
-This repository contains the implementation artifacts for a hybrid Regex-NER framework for detecting and pseudonymizing Network Private Information (NPI) in unstructured network logs.
+Run from the extracted folder using a compatible environment (original benchmark Python 3.12.3):
 
-## Dataset
+```sh
+python -m pip install -r requirements.txt
+python smoke_test.py
+```
 
-The experiments use three public LogHub datasets:
-
-- OpenSSH_2k.log
-- Linux_2k.log
-- Apache_2k.log
-
-Each dataset contains 2,000 log records. The notebook downloads these files directly from the official LogHub repository.
-
-## Data Split
-
-The experimental split follows the paper setup:
-
-- Training + Development pool: Linux_2k + Apache_2k = 4,000 records
-- Train split: 3,400 records
-- Dev split: 600 records
-- Test split: OpenSSH_2k = 2,000 records
-
-The OpenSSH_2k dataset is used as an out-of-domain test set.
-
-## How to Run
-
-1. Open the notebook.
-2. Install the required dependencies.
-3. Run the cells in order from top to bottom.
-4. The notebook will:
-   - download the LogHub datasets
-   - prepare the train/dev/test split
-   - build silver labels
-   - train the lightweight spaCy NER model
-   - evaluate the regex-only, spaCy off-the-shelf, and hybrid methods
-   - report runtime and correlation-preservation metrics
-   - generate an illustrative sanitization example
-
-## Notes on Reported Results
-
-The official reference results are the ones reported in the paper.  
-This repository provides the implementation pipeline and reproducibility artifacts for the reported framework. Minor numerical differences may appear across re-runs depending on environment details, package versions, and execution conditions.
-
-## Repository Contents
-
-- `main_experiment.ipynb` — main experimental notebook
-- `requirements.txt` — required Python packages
-- `README.md` — repository description and usage instructions
- ## Citation
-
-If you use this repository, please cite the associated paper.
-
-
-
+A smoke test is not a reproduction of the reported evaluation. Evaluation scripts, public dataset reconstruction, statistical analyses, and documentation remain to be assembled separately. No production security guarantee is asserted.

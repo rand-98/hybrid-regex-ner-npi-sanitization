@@ -1,0 +1,23 @@
+# Python cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Private trained model
+ner_model/
+
+# Secrets and credentials
+.env
+.env.*
+*.key
+*.pem
+credentials.json
+secrets.json
+
+# Private data
+data/
+raw_logs/
+participant_data/
+
+# Private archives
+*.zip
